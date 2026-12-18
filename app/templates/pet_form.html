@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{'Редактирование паспорта' if pet else 'Новый паспорт'}}{% endblock %}
+{% block content %}
+<div class="narrow">
+{% set cancel=('/pets/' ~ pet.id) if pet else '/' %}
+{{back(cancel,'К паспорту' if pet else 'Все паспорта')}}
+<h1>{{self.title()}}</h1>
+<form method="post" class="panel grid">
+{{token(csrf)}}
+<label>Кличка *<input name="name" value="{{data.name}}" required maxlength="50" placeholder="Например, Луна"></label>
+<label>Вид *<select name="species" required><option value="">Выберите вид</option>{% for s in species %}<option {{'selected' if s==data.species}}>{{s}}</option>{% endfor %}</select></label>
+<label>Порода<input name="breed" value="{{data.breed}}" maxlength="70"></label>
+<label>Пол *<select name="sex" required><option value="">Выберите пол</option>{% for s in sexes %}<option {{'selected' if s==data.sex}}>{{s}}</option>{% endfor %}</select></label>
+<label>Дата рождения *<input name="birth" type="date" min="1900-01-01" max="{{today}}" value="{{data.birth}}" required></label>
+<label>Окрас<input name="color" maxlength="60" value="{{data.color}}"></label>
+<label class="wide">Номер чипа<input name="chip" value="{{data.chip or ''}}" maxlength="15" pattern="[0-9]{15}" placeholder="15 цифр, если есть" inputmode="numeric"></label>
+<label class="wide">Заметки<textarea name="notes" maxlength="600" rows="3">{{data.notes}}</textarea></label>
+<div class="actions wide"><button>Сохранить паспорт</button><a href="{{cancel}}" class="btn outline">Отмена</a><small>* Обязательные поля</small></div>
+</form>
+</div>
+{% endblock %}

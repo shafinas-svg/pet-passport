@@ -1,0 +1,210 @@
+:root {
+  --ink: #262b31; --muted: #656669; --line: #e4e0da;
+  --paper: #faf9f6; --orange: #f47e45; --peach: #ffe3c9;
+  --radius: 22px;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+a { color: inherit; text-underline-offset: 4px; font-weight: 600 }
+button, .btn, input, select, textarea { font: inherit; color: inherit; border-radius: 12px }
+button, .btn {
+  display: inline-flex; gap: 9px; align-items: center; justify-content: center;
+  background: var(--ink); color: white; text-decoration: none; font-size: 15px;
+  font-weight: 600; min-height: 46px; padding: 10px 19px; border: 1px solid transparent;
+  cursor: pointer; transition: background .2s, color .2s, transform .2s;
+}
+button:hover, .btn:hover { background: #41474c }
+button:active, .btn:active { transform: scale(.98) }
+button:disabled { opacity: .6 }
+:focus-visible { outline: 3px solid #bb4e1b; outline-offset: 3px }
+.outline { background: white; color: var(--ink); border-color: #d9d4ce }
+.outline:hover { background: #fff3e8; border-color: #dfa782 }
+.compact { min-height: 34px; padding: 6px 12px; font-size: 14px }
+.icon { flex: none; vertical-align: middle }
+h1,h2,p,dl,dd { margin: 0; overflow-wrap: anywhere }
+h1,h2,.brand { line-height: 1.12; letter-spacing: -.042em; font-weight: 730 }
+h1 { font-size: clamp(32px, 4vw, 46px) }
+h2 { font-size: 26px }
+p { color: var(--muted) }
+h1+p { margin-top: 9px }
+small,dt { display: block; font-size: 14px; color: var(--muted) }
+.wrap { width: min(1100px, 91%); margin: 0 auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.bar, nav, nav a, .brand, .profile summary, .row, .identity, .actions, .tools, .filters, .cardtop, .cardfoot, footer, .back {
+  display: flex; align-items: center;
+}
+.bar, .tools, .row, footer { justify-content: space-between; gap: 16px }
+.bar { min-height: 78px }
+.brand { font-size: 27px; gap: 10px; text-decoration: none }
+.brand span, .profile b { display: grid; place-items: center; background: var(--orange); width: 39px; height: 39px; border-radius: 13px }
+.brand svg { transform: rotate(-13deg) }
+.tagline { font-size: 14px; color: var(--muted) }
+nav { gap: 28px }
+nav a { font-size: 15px; color: var(--muted); gap: 8px; text-decoration: none; padding: 28px 2px 25px; border-bottom: 3px solid transparent }
+nav a.active, nav a:hover { color: var(--ink); border-color: var(--orange) }
+summary { cursor: pointer }
+.profile { position: relative; z-index: 4; font-weight: 600; font-size: 15px }
+.profile summary { list-style: none; gap: 9px }
+.profile summary::-webkit-details-marker { display: none }
+.profile summary span { max-width: 150px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.profile b { background: var(--peach); border-radius: 50%; width: 36px; height: 36px }
+.menu { position: absolute; top: 46px; right: 0; background: white; width: 245px; border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 8px 26px #262b3114; overflow-wrap: anywhere }
+.menu small { font-weight: 400; margin: 5px 0 }
+.menu button { margin-top: 10px; width: 100% }
+main.wrap { flex: 1; padding: 34px 0 50px }
+footer.wrap { padding: 20px 0 28px; color: var(--muted); border-top: 1px solid var(--line); font-size: 13px }
+.panel, .tablebox { background: white; border: 1px solid var(--line); border-radius: var(--radius) }
+.hero, .intro { background: var(--peach); position: relative; overflow: hidden }
+.hero { border-radius: 26px; padding: 34px 40px }
+.hero>div:first-child { position: relative; z-index: 1 }
+.hero p, .intro p { color: #594338; font-size: 17px }
+.actions { flex-wrap: wrap; gap: 12px }
+.hero .actions { margin-top: 25px }
+.hero .outline { border-color: #c99e7d; background: transparent }
+.hero .outline:hover { background: #fff8f1 }
+.art { width: 375px; position: absolute; bottom: -7px; right: 33px; pointer-events: none; aspect-ratio: 340/190 }
+.art svg { position: absolute; width: 100% }
+.art .hero-cat { width: 49%; left: 12%; bottom: -17%; transform: rotate(-7deg) }
+.art .hero-dog { width: 57%; right: 8%; bottom: -12%; transform: rotate(6deg) }
+.tools { margin: 28px 0 20px }
+.filters { gap: 5px }
+.filter { background: transparent; padding: 9px 15px; min-height: 40px; font-weight: 550; color: var(--muted); border-radius: 22px }
+.filter:hover { background: #efede8 }
+.filter span { font-size: 13px; font-weight: 600 }
+.filter.selected { background: var(--ink); color: white }
+.search { position: relative; width: 310px }
+.search svg { position: absolute; left: 15px; top: 13px; color: var(--muted) }
+.search input { padding-left: 46px; font-size: 15px }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px }
+.card { padding: 23px 26px 0; position: relative; transition: border-color .2s, box-shadow .2s }
+.card:hover { border-color: #eab48e; box-shadow: 0 6px 16px #62361708 }
+.cardtop, .identity { gap: 20px }
+.portrait { width: 98px; flex: none; display: block; aspect-ratio: 1 }
+.cardtop .portrait, .identity .portrait { background: #fff0df; border-radius: 50%; padding: 3px; overflow: hidden }
+.card:nth-child(2n) .portrait { background: #f1efea }
+.cardtop h2 { margin: 3px 0 5px }
+.cardtop a { text-decoration: none; font-weight: inherit }
+.cardtop a:after { content: ''; position: absolute; inset: 0; border-radius: var(--radius) }
+.cardtop small:first-child, .identity small { font-size: 12px; font-weight: 600; letter-spacing: .07em }
+.cardtop p { font-size: 15px }
+.cardfoot { padding: 16px 0; margin-top: 20px; border-top: 1px solid var(--line); gap: 9px; font-size: 14px; font-weight: 500 }
+.cardfoot svg:last-child { margin-left: auto }
+.favorite { align-self: flex-start; margin-left: auto; position: relative }
+.favorite button { background: transparent; padding: 7px; min-height: 36px; color: #777972 }
+.favorite button:hover { background: #fff2e8 }
+.favorite button[aria-pressed=true] svg { fill: var(--orange); stroke: var(--orange) }
+.empty { padding: 40px 24px; text-align: center; margin: 22px 0 }
+.narrow { max-width: 760px; margin: 0 auto }
+.stack, .grid { display: grid; gap: 20px; padding: 32px }
+.grid, .narrow form { margin-top: 24px }
+.grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.wide { grid-column: 1/-1 }
+label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; min-width: 0 }
+input,select,textarea { width: 100%; min-width: 0; min-height: 46px; font-size: 16px; font-weight: 400; padding: 10px 13px; border: 1px solid #dcd8d0; background: white }
+textarea { resize: vertical }
+input::placeholder { color: #85837e }
+.auth { max-width: 890px; overflow: hidden; margin: 4vh auto; display: grid; grid-template-columns: 1fr 1fr }
+.auth .stack { padding: 52px 44px; align-content: center }
+.auth .stack a { text-align: center; font-size: 15px }
+.auth h2 { font-size: 30px }
+.intro { padding: 42px 38px 228px }
+.intro p { margin-top: 16px; max-width: 315px }
+.intro .art { width: 95%; right: 4% }
+.demo { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px }
+.demo p { margin-top: 12px }
+.back { text-decoration: none; gap: 8px; width: fit-content; margin-bottom: 18px; font-size: 14px; color: var(--muted) }
+.detail { padding: 30px }
+.identity small { margin-bottom: 5px }
+dl { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; margin-top: 28px; border-top: 1px solid var(--line); padding-top: 22px }
+dd { font-weight: 600; margin-top: 5px }
+.notes { margin-top: 22px; white-space: pre-line }
+.section { margin-top: 34px }
+.tablebox { overflow-x: auto; margin: 20px 0; border-radius: 16px }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px }
+td,th { padding: 16px 20px; border-bottom: 1px solid var(--line); max-width: 380px; overflow-wrap: break-word; min-width: 112px }
+th { background: #f3efe9; font-size: 14px }
+tr:last-child td { border-bottom: 0 }
+td:first-child { white-space: nowrap }
+td.screen { text-align: right; min-width: 58px }
+.danger, .overdue { color: #a63d13 }
+.danger { background: transparent; min-height: 36px; padding: 6px; font-size: 14px }
+.danger:hover { background: #ffe9db }
+.remove { text-align: right }
+.message { padding: 14px 20px; border-radius: 12px; background: white; border: 1px solid var(--line); border-left: 5px solid var(--ink); color: var(--ink); margin-bottom: 22px }
+.error { background: #fff0e6; border-left-color: var(--orange); color: #8c3414 }
+@media (max-width: 970px) {
+  .hero .art { width: 32%; right: 10px }
+  .card { padding: 18px 17px 0 }
+  .cardtop { gap: 12px }
+  .cardtop .portrait { width: 77px }
+  dl { grid-template-columns: repeat(3,1fr) }
+  nav { gap: 12px }
+  .profile summary span { display: none }
+  .auth .stack, .intro { padding: 30px }
+  .intro { padding-bottom: 205px }
+}
+@media (max-width: 760px) {
+  .bar, .row { flex-wrap: wrap }
+  .bar { padding-top: 14px; gap: 6px }
+  nav { order: 3; width: 100%; gap: 18px; overflow: auto }
+  nav a { padding: 12px 0; font-size: 14px }
+  nav a svg { display: none }
+  .tagline { display: none }
+  .brand { font-size: 24px }
+  main.wrap { padding-top: 18px }
+  .hero { padding: 24px }
+  .hero .art { display: none }
+  .hero p { font-size: 15px }
+  .hero .actions { margin-top: 18px }
+  .hero .btn { font-size: 14px; padding: 9px 11px }
+  .actions { gap: 8px }
+  .tools { margin: 20px 0 14px; align-items: stretch; flex-direction: column; gap: 12px }
+  .cards, .grid, .auth { grid-template-columns: minmax(0,1fr) }
+  .cards { gap: 14px }
+  .search { width: 100% }
+  .cardtop { gap: 12px }
+  .cardtop h2 { font-size: 23px }
+  .cardfoot { margin-top: 14px }
+  .intro { min-height: 152px; padding: 20px; display: flex; align-items: center }
+  .intro p { display: none }
+  .intro h1 { font-size: 24px }
+  .intro .art { width: 49%; right: 0 }
+  .auth { margin: 0 auto }
+  .stack, .grid, .auth .stack, .detail { padding: 20px }
+  .identity .portrait { width: 76px }
+  .identity { gap: 12px }
+  dl { grid-template-columns: 1fr 1fr }
+  footer span { display: none }
+}
+@media (max-width: 430px) {
+  .hero .actions .btn { width: 100% }
+  .cardtop .portrait { width: 62px }
+  .cardtop p, .cardfoot { font-size: 13px }
+  .favorite button { padding: 3px }
+  .filter { font-size: 14px }
+  .detail .actions .btn, .detail .actions button { padding: 8px 10px }
+}
+@media print {
+  header, .actions, .back, button, .message, .screen, #record, .remove { display: none !important }
+  body, .tablebox { display: block; background: white; overflow: visible }
+  .wrap { width: 100% }
+  .detail,td,th { padding: 8px }
+  td,th { min-width: 0; font-size: 12px }
+  dl { grid-template-columns: repeat(3,1fr) }
+  tr { break-inside: avoid }
+}
+@media screen and (max-width: 760px) {
+  dl div:last-child { grid-column: 1/-1 }
+  .tablebox { background: transparent; border: 0; border-radius: 0 }
+  table, tbody, tr { display: block }
+  thead { display: none }
+  tr { border: 1px solid var(--line); padding: 14px; background: white; border-radius: 16px; margin-bottom: 12px }
+  td, td.screen { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: start; text-align: left; gap: 8px; max-width: none; padding: 8px 0; border-bottom: 0; white-space: normal; overflow-wrap: anywhere }
+  td::before { content: attr(data-title); font-size: 13px; color: var(--muted); padding-top: 2px }
+  td.screen { padding: 0 }
+}

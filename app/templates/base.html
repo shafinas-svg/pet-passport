@@ -1,0 +1,33 @@
+{% from "ui.html" import icon, portrait, art, token, back, dt %}
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Паспорта питомцев{% endblock %} · Лапки</title>
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><span>{{icon('paw',25)}}</span>Лапки</a>
+{% if user %}
+<nav>
+<a href="/" class="{{'active' if request.url.path not in ['/calendar','/users']}}">{{icon('book',18)}}Паспорта</a>
+<a href="/calendar" class="{{'active' if request.url.path=='/calendar'}}">{{icon('calendar',18)}}Календарь</a>
+{% if user.role=='admin' %}<a href="/users" class="{{'active' if request.url.path=='/users'}}">Пользователи</a>{% endif %}
+</nav>
+<details class="profile"><summary><b>{{user.name[0]|upper}}</b><span>{{user.name}}</span>{{icon('down',16)}}</summary>
+<div class="menu"><strong>{{user.name}}</strong><small>{{user.email}}</small><small>{{'Администратор' if user.role=='admin' else 'Владелец'}}</small>
+<form action="/logout" method="post">{{token(csrf)}}<button class="outline">Выйти</button></form></div>
+</details>
+{% else %}<span class="tagline">Электронные паспорта питомцев</span>{% endif %}
+</div></header>
+<main class="wrap">
+{% if success %}<p role="status" class="message">{{success}}</p>{% endif %}
+{% if error %}<p role="alert" class="message error">{{error}}</p>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer class="wrap">Лапки · Учебный проект <span>Электронный паспорт для личного учёта</span></footer>
+</body></html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+<div><h1>Паспорта питомцев</h1>
+<p>{{'Все владельцы и их питомцы' if user.role=='admin' else 'Данные питомцев, прививки и осмотры'}}</p>
+<div class="actions"><a class="btn" href="/pets/new">{{icon('plus')}}Добавить питомца</a><a class="btn outline" href="/import">{{icon('upload',18)}}Импорт CSV</a></div>
+</div>{{art()}}
+</section>
+<div class="tools">
+<div class="filters"><button class="filter selected" aria-pressed="true" data-filter="all">Все <span>{{pets|length}}</span></button>
+<button class="filter" aria-pressed="false" data-filter="favorites">{{icon('heart',17)}}Избранное <span id="count">{{stars|length}}</span></button></div>
+<label class="search">{{icon('search')}}<input id="search" type="search" placeholder="Кличка, порода или чип" aria-label="Поиск питомца" maxlength="80"></label>
+</div>
+<div class="cards">
+{% for pet in pets %}
+<article class="panel card" data-search="{{pet.name}} {{pet.species}} {{pet.breed}} {{pet.chip or ''}} {{pet.number}} {{pet.owner.name}}">
+<div class="cardtop">{{portrait(species[pet.species])}}
+<div><small>{{pet.number}}</small><h2><a href="/pets/{{pet.id}}">{{pet.name}}</a></h2>
+<p>{{pet.species}}{% if pet.breed %} · {{pet.breed}}{% endif %}</p>
+{% if user.role=='admin' %}<small>Владелец — {{pet.owner.name}}</small>{% endif %}</div>
+<form method="post" action="/pets/{{pet.id}}/favorite" class="favorite">{{token(csrf)}}<button aria-label="Избранное — {{pet.name}}" aria-pressed="{{'true' if pet.id in stars else 'false'}}">{{icon('heart',22)}}</button></form>
+</div>
+<div class="cardfoot">{{icon('calendar',18)}}{% set event=pet.upcoming %}{% if event %}<span class="{{'overdue' if event.follow_up<today}}">{{event.kind}} · {{dt(event.follow_up)}}</span>{% else %}Нет запланированных процедур{% endif %}{{icon('arrow')}}</div>
+</article>
+{% endfor %}
+</div>
+<div class="empty panel" id="empty" {% if pets %}hidden{% endif %}>
+{% if pets %}По заданным условиям нет питомцев. Попробуйте изменить поиск или фильтр.{% else %}Здесь появятся паспорта. Добавьте питомца вручную или загрузите CSV.{% endif %}</div>
+<p role="alert" class="message error" id="fetch-error" hidden>Не удалось обновить избранное. Обновите страницу и войдите снова.</p>
+{% endblock %}

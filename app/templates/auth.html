@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{'Регистрация' if register else 'Вход'}}{% endblock %}
+{% block content %}
+<section class="auth panel">
+<div class="intro"><h1>Всё важное<br>о любимых<br>питомцах</h1><p>Паспорта, история процедур и даты следующих визитов в одном месте.</p>{{art()}}</div>
+<form method="post" class="stack">
+<h2>{{'Создать аккаунт' if register else 'Вход в Лапки'}}</h2>
+{{token(csrf)}}
+{% if register %}<label>Имя<input name="name" value="{{data.name}}" required minlength="2" maxlength="60" autocomplete="name"></label>{% endif %}
+<label>Электронная почта<input type="email" name="email" required maxlength="254" value="{{data.email}}" placeholder="mail@example.com" autocomplete="username"></label>
+<label>Пароль<input name="password" type="password" required minlength="8" maxlength="128" placeholder="Минимум 8 символов" autocomplete="{{'new-password' if register else 'current-password'}}"></label>
+<button>{{'Зарегистрироваться' if register else 'Войти'}} {{icon('arrow')}}</button>
+{% if register %}<a href="/login">Уже есть аккаунт? Войти</a>{% else %}<a href="/register">Создать аккаунт</a>
+<details class="demo"><summary>Учебные аккаунты</summary><p>Владелец<br>anna@example.com · Lapki-512!</p><p>Администратор<br>admin@example.com · Admin-512!</p></details>{% endif %}
+</form></section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Импорт CSV{% endblock %}
+{% block content %}
+<div class="narrow">{{back()}}<h1>Импорт CSV</h1>
+<form class="panel stack" method="post" enctype="multipart/form-data">
+{{token(csrf)}}
+<h2>Загрузка паспортов</h2>
+<p>Скачайте образец и замените данные своими. Сохраните заголовок и порядок столбцов. Все новые паспорта будут привязаны к вашему аккаунту.</p>
+<a href="/example.csv" download>Скачать образец pets.csv</a>
+<p>Кодировка UTF-8, разделитель — точка с запятой. До 100 питомцев и 256 КБ. Даты в формате ГГГГ-ММ-ДД. Номер чипа состоит из 15 цифр, его можно пропустить.</p>
+<p>Виды — {{species|join(', ')}}. Пол — {{sexes|join(', ')}}. Укажите кличку, вид, пол и дату рождения в каждой строке.</p>
+<label>Файл с паспортами<input type="file" name="file" accept=".csv" required></label>
+<div class="actions"><button>{{icon('upload')}}Загрузить</button><a class="btn outline" href="/">Отмена</a></div>
+</form></div>
+{% endblock %}

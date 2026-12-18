@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Календарь{% endblock %}
+{% block content %}
+<h1>Календарь</h1>
+<p>Напоминания о повторных процедурах из паспортов питомцев.</p>
+{% if items %}
+<div class="tablebox"><table><thead><tr><th>Дата</th><th>Питомец</th><th>Процедура</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
+{% for item,pet in items %}
+<tr><td data-title="Дата"><div>{{dt(item.follow_up)}}</div></td><td data-title="Питомец"><div><a href="/pets/{{pet.id}}">{{pet.name}}</a></div></td><td data-title="Процедура"><div>{{item.kind}}<small>{{item.title}}</small></div></td>
+<td class="{{'overdue' if not item.done and item.follow_up<=today}}" data-title="Статус"><div>{{'Выполнено' if item.done else 'Срок прошёл' if item.follow_up<today else 'Сегодня' if item.follow_up==today else 'Запланировано'}}</div></td>
+<td data-title="Действие"><div><form method="post" action="/pets/{{pet.id}}/records/{{item.id}}/toggle">{{token(csrf)}}<button class="outline compact">{{'Вернуть' if item.done else 'Выполнено'}}</button></form></div></td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}<div class="empty panel">Чтобы увидеть здесь напоминание, укажите дату повтора в записи о процедуре.</div>{{back()}}{% endif %}
+{% endblock %}

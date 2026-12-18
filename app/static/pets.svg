@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="cat" viewBox="0 0 120 120">
+ <path fill="#f3a268" d="M22 104Q23 77 39 69H81Q99 79 99 104Z"/>
+ <path fill="#fff9f0" d="M42 104Q42 77 60 79Q78 77 78 104Z"/>
+ <path fill="#f3a268" d="M18 55L20 14Q20 9 25 12L49 29Q60 27 72 29L96 12Q101 9 101 15L103 55C114 103 6 103 18 55Z"/>
+ <path fill="#fff1df" stroke="none" d="M26 42L26 22L40 32Z M82 32L95 22L96 42Z"/>
+ <path fill="none" d="M51 30L54 40M60 29V42M70 30L67 40M14 67L27 64M12 57L26 59M106 67L94 64M108 57L94 59"/>
+ <path fill="#fff9f0" stroke="none" d="M60 61C34 50 34 83 60 83C86 83 86 50 60 61Z"/>
+ <path d="M43 52V56M77 52V56" stroke-width="5"/>
+ <path fill="#262b31" d="M57 62H63L60 65Z"/>
+ <path fill="none" d="M60 65Q55 74 50 68M60 65Q65 74 70 68"/>
+</symbol>
+<symbol id="dog" viewBox="0 0 120 120">
+ <path fill="#fff9f0" d="M24 104Q25 76 41 68H80Q95 76 96 104Z"/>
+ <path fill="#f3a268" d="M28 42Q37 17 60 20Q86 18 93 47L96 68C97 98 21 98 24 65Z"/>
+ <path fill="#fff9f0" stroke="none" d="M59 22Q55 45 45 54C23 72 42 88 60 88C80 88 97 71 75 54Q64 45 61 22Z"/>
+ <path fill="#925137" d="M43 28C38 21 18 28 11 54C5 73 22 78 29 62Z M77 28C82 21 102 28 109 54C115 73 98 78 91 62Z"/>
+ <path d="M44 48V52M76 48V52" stroke-width="5"/>
+ <path fill="#262b31" d="M54 60Q60 57 66 60Q66 66 60 67Q54 66 54 60"/>
+ <path fill="#eb7a55" d="M54 72V77C54 86 66 86 66 77V72Z"/>
+ <path fill="none" d="M60 66Q55 75 49 69M60 66Q65 75 71 69"/>
+ <path fill="#ee6d35" d="M33 84Q60 96 87 84L85 92Q60 103 35 92Z"/>
+ <circle fill="#ffcc72" cx="60" cy="99" r="6"/>
+</symbol>
+<symbol id="rabbit" viewBox="0 0 120 120">
+ <path fill="#fff9f0" d="M29 108Q30 84 41 79H79Q90 84 91 108Z"/>
+ <path fill="#fff9f0" d="M35 52C6 3 39 -16 53 44L67 44C81 -16 114 3 85 52C118 99 2 99 35 52Z"/>
+ <path stroke="#f3a268" stroke-width="6" fill="none" d="M43 42Q35 24 34 18M77 42Q85 24 86 18"/>
+ <path d="M46 63V65M74 63V65" stroke-width="5"/>
+ <path fill="none" d="M57 70L60 72L63 70M60 72Q55 79 52 75M60 72Q65 79 68 75"/>
+</symbol>
+<symbol id="bird" viewBox="0 0 120 120">
+ <path fill="#ffce72" d="M35 48Q26 26 15 23Q36 21 41 31Q35 14 29 9Q49 12 55 27C90 19 96 52 92 70L100 105H20Z"/>
+ <path fill="#fff9f0" d="M30 64C20 73 12 89 16 104H100L93 71Q65 105 30 64Z"/>
+ <circle fill="#f48b52" stroke="none" cx="71" cy="64" r="12"/>
+ <circle cx="55" cy="51" r="3"/>
+ <path fill="#ee733a" d="M32 50Q17 53 23 72L40 60Z"/>
+ <path fill="none" d="M75 91Q78 86 93 84"/>
+</symbol>
+<symbol id="other" viewBox="0 0 120 120">
+ <g fill="#f3a268"><ellipse cx="46" cy="32" rx="10" ry="15"/><ellipse cx="75" cy="32" rx="10" ry="15"/>
+ <ellipse cx="22" cy="54" rx="10" ry="14"/><ellipse cx="98" cy="54" rx="10" ry="14"/>
+ <path d="M39 64Q60 34 81 64C110 97 84 104 60 93C36 104 10 97 39 64Z"/></g>
+</symbol>
+</svg>

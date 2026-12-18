@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Паспорт · {{pet.name}}{% endblock %}
+{% block content %}
+{{back()}}
+<section class="panel detail">
+<div class="row"><div class="identity">{{portrait(species[pet.species])}}<div><small>Паспорт {{pet.number}}</small><h1>{{pet.name}}</h1><p>{{pet.species}}{% if pet.breed %} · {{pet.breed}}{% endif %}</p></div></div>
+<div class="actions"><a class="btn outline" href="/pets/{{pet.id}}/edit">{{icon('edit',17)}}Изменить</a><button type="button" class="outline" id="print">{{icon('print',18)}}Печать</button></div></div>
+<dl>
+{% for label,value in [('Владелец',pet.owner.name),('Пол',pet.sex),('Дата рождения',dt(pet.birth)),('Окрас',pet.color),('Номер чипа',pet.chip)] %}
+<div><dt>{{label}}</dt><dd>{{value or '—'}}</dd></div>{% endfor %}
+</dl>
+{% if pet.notes %}<p class="notes">{{pet.notes}}</p>{% endif %}
+</section>
+<div class="row section"><h2>История процедур</h2><button id="open-record">{{icon('plus')}}Добавить запись</button></div>
+<form id="record" class="panel grid" method="post" action="/pets/{{pet.id}}/records" {% if not error %}hidden{% endif %}>
+{{token(csrf)}}
+<label>Процедура *<select name="kind" required>{% for k in kinds %}<option {{'selected' if k==data.kind}}>{{k}}</option>{% endfor %}</select></label>
+<label>Дата проведения *<input name="day" type="date" required min="{{pet.birth}}" max="{{today}}" value="{{data.day or today}}"></label>
+<label class="wide">Описание *<input name="title" maxlength="160" required value="{{data.title}}"></label>
+<label>Клиника<input name="clinic" value="{{data.clinic}}" maxlength="100"></label>
+<label>Напомнить о повторе<input type="date" name="follow_up" value="{{data.follow_up}}"></label>
+<div class="wide actions"><button>Сохранить запись</button><a href="/pets/{{pet.id}}" class="btn outline">Отмена</a></div>
+</form>
+{% if pet.records %}<div class="tablebox"><table><thead><tr><th>Дата</th><th>Процедура</th><th>Клиника</th><th>Повтор</th><th class="screen"></th></tr></thead>
+<tbody>{% for item in pet.records %}
+<tr><td data-title="Дата"><div>{{dt(item.day)}}</div></td><td data-title="Процедура"><div><strong>{{item.kind}}</strong><br>{{item.title}}</div></td><td data-title="Клиника"><div>{{item.clinic or '—'}}</div></td><td data-title="Повтор"><div>{{dt(item.follow_up)}}{% if item.done %}<br>Выполнено{% endif %}</div></td>
+<td class="screen" data-title="Действие"><div><form method="post" action="/pets/{{pet.id}}/records/{{item.id}}/delete" data-confirm="Удалить запись о процедуре?">{{token(csrf)}}<button class="danger" aria-label="Удалить запись">{{icon('trash',18)}}</button></form></div></td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}<div class="empty panel">Записей пока нет. Добавьте первую процедуру.</div>{% endif %}
+<form method="post" class="remove" action="/pets/{{pet.id}}/delete" data-confirm="Удалить паспорт и все связанные записи? Отменить удаление нельзя.">{{token(csrf)}}<button class="danger">{{icon('trash',17)}}Удалить паспорт</button></form>
+{% endblock %}
